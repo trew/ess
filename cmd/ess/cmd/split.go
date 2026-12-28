@@ -7,7 +7,7 @@ import (
 	"syscall"
 
 	"github.com/spf13/cobra"
-	"github.com/trew/ess/ess"
+	"github.com/trew/ess/internal/ess"
 	"golang.org/x/term"
 )
 

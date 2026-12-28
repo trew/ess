@@ -5,7 +5,7 @@ import (
 	"os"
 
 	"github.com/spf13/cobra"
-	"github.com/trew/ess/ess"
+	"github.com/trew/ess/internal/ess"
 )
 
 var mergeCommand = &cobra.Command{

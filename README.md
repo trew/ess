@@ -7,23 +7,25 @@ password for a password manager.
 
 On Mac:
 ```shell
-go build -o ./bin/ess cmd/ess/main.go
+make build
 ```
 
 ## Running
 
 Example: Splitting a secret into 4 parts where 3 parts are needed to reconstruct the secret.
 ```shell
-$ ess split --parts 4 --threshold 3
+$ ess split --parts 4 --threshold 3 --outdir out
 Enter secret: <secret>
-Part 1: BB50B21A7AAE4F4BF4
-Part 2: D0B0BCE384BFA197D0
-Part 3: 265A0B76430A1DFB4D
-Part 4: 4DBA058FBD1BF32769
+Parts written to <dir>/out
 ```
 
 Example: Merging a secret from 3 parts
 ```shell
-$ ess merge BB50B21A7AAE4F4BF4 D0B0BCE384BFA197D0 265A0B76430A1DFB4D
+$ ess merge out/ess_part_1.txt out/ess_part_2.txt out/ess_part_3.txt
 Secret: test
+```
+
+Example part file:
+```
+oJIjeymhVk5BzVduOQYJXdCK1SSPXDoQRu7xjJBtCPGTkcpxYUOAQF3sMdRW-Ksuq4U_5D8SFRa_XVEJaBDHdm121zws
 ```

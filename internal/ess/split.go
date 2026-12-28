@@ -9,7 +9,7 @@ import (
 	"hash/adler32"
 	"os"
 
-	"github.com/trew/ess/shamir"
+	"github.com/trew/ess/third_party/shamir"
 )
 
 var ErrSecretTooLong = errors.New("secret is too long, must be 64 bytes or less")

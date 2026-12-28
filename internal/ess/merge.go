@@ -8,7 +8,7 @@ import (
 	"hash/adler32"
 	"os"
 
-	"github.com/trew/ess/shamir"
+	"github.com/trew/ess/third_party/shamir"
 )
 
 func Merge(parts []string) (string, error) {

@@ -5,11 +5,13 @@ import (
 	"os"
 
 	"github.com/spf13/cobra"
+	"github.com/trew/ess/internal"
 )
 
 var essCommand = &cobra.Command{
-	Use:   "ess",
-	Short: "Emergency Secret Sharing",
+	Use:     "ess",
+	Short:   "Emergency Secret Sharing",
+	Version: internal.Version,
 }
 
 func Execute() {
