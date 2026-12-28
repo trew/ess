@@ -1,12 +1,14 @@
 package ess
 
 import (
+	"encoding/base64"
 	"encoding/binary"
-	"encoding/hex"
+	"errors"
 	"fmt"
-	"github.com/trew/ess/shamir"
 	"hash/adler32"
-	"strings"
+	"os"
+
+	"github.com/trew/ess/shamir"
 )
 
 func Merge(parts []string) (string, error) {
@@ -28,18 +30,54 @@ func Merge(parts []string) (string, error) {
 		return "", fmt.Errorf("failed to merge secret: parts are too short")
 	}
 
-	secret := merged[0 : len(merged)-4]
+	secretWithPadding := merged[0 : len(merged)-4]
 	checksumBytes := merged[len(merged)-4:]
 	expectedChecksum := binary.LittleEndian.Uint32(checksumBytes)
-	checksum := adler32.Checksum(secret)
+	checksum := adler32.Checksum(secretWithPadding)
 
 	if expectedChecksum != checksum {
 		return "", fmt.Errorf("failed to merge secret with the given parts")
 	}
 
+	secret, err := extractSecret(secretWithPadding)
+	if err != nil {
+		return "", err
+	}
+
 	return string(secret), nil
 }
 
+var ErrSecretPaddingSeparatorNotFound = errors.New("failed to find padding separator in secret")
+
+func findPaddingSeparatorIndex(secretWithPadding []byte) (int, error) {
+	for i, b := range secretWithPadding {
+		if b == 0 {
+			return i, nil
+		}
+	}
+	return -1, ErrSecretPaddingSeparatorNotFound
+}
+
+func extractSecret(secretWithPadding []byte) ([]byte, error) {
+	paddingSeparatorIndex, err := findPaddingSeparatorIndex(secretWithPadding)
+	if err != nil {
+		return nil, err
+	}
+	return secretWithPadding[:paddingSeparatorIndex], nil
+}
+
+func ReadPartsFromFile(filePaths []string) ([]string, error) {
+	parts := make([]string, len(filePaths))
+	for i, filePath := range filePaths {
+		data, err := os.ReadFile(filePath)
+		if err != nil {
+			return nil, fmt.Errorf("failed to read file %s: %v", filePath, err)
+		}
+		parts[i] = string(data)
+	}
+	return parts, nil
+}
+
 func decode(part string) ([]byte, error) {
-	return hex.DecodeString(strings.ToLower(part))
+	return base64.RawURLEncoding.DecodeString(part)
 }
