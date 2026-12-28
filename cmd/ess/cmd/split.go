@@ -47,7 +47,9 @@ var splitCommand = &cobra.Command{
 		}
 
 		fmt.Printf("Enter secret: ")
-		pwd, err := term.ReadPassword(syscall.Stdin)
+		//This is a required conversion, because syscall.Stdin have different types on different platforms
+		//goland:noinspection GoRedundantConversion
+		pwd, err := term.ReadPassword(int(syscall.Stdin))
 		if err != nil {
 			fmt.Printf("Error reading password: %v\n", err)
 			os.Exit(1)

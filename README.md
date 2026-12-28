@@ -10,6 +10,11 @@ On Mac:
 make build
 ```
 
+For Windows (amd64):
+```shell
+make build-win
+```
+
 ## Running
 
 Example: Splitting a secret into 4 parts where 3 parts are needed to reconstruct the secret.
